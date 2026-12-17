@@ -1,305 +1,225 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>年度專案成果與意見回饋報告</title>
+  <title>NBA 球迷觀賽習慣與喜好調查問卷</title>
   <style>
-    /* 商務簡約風：深藍與金色配色 */
     :root {
-      --primary-navy: #0F2537;
-      --secondary-navy: #1B3B5A;
-      --accent-gold: #C59B27;
-      --accent-gold-hover: #A8821B;
-      --bg-light: #F8F9FA;
-      --text-dark: #2C3E50;
-      --text-muted: #6C757D;
-      --white: #FFFFFF;
-      --border-color: #E2E8F0;
+      --nba-blue: #1D428A;
+      --nba-red: #C8102E;
+      --court-orange: #F58426;
+      --bg-light: #F4F6F9;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --card-bg: #FFFFFF;
+      --border-color: #CBD5E1;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
     }
 
     body {
-      font-family: "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg-light);
       color: var(--text-dark);
-      line-height: 1.7;
+      line-height: 1.6;
+      padding: 20px 15px 60px;
     }
 
-    /* 頂部章節導覽列 */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
     header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: var(--primary-navy);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(135deg, var(--nba-blue) 0%, #0F2557 100%);
+      color: #FFFFFF;
+      padding: 36px 28px;
+      border-radius: 12px 12px 0 0;
+      border-bottom: 5px solid var(--nba-red);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-    .nav-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      color: var(--white);
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo span {
-      color: var(--accent-gold);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-
-    nav a:hover {
-      color: var(--accent-gold);
-    }
-
-    /* 頁首主視覺橫幅 */
-    .hero {
-      background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
-      color: var(--white);
-      padding: 4.5rem 1.5rem;
-      text-align: center;
-      border-bottom: 4px solid var(--accent-gold);
-    }
-
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 1rem;
-      letter-spacing: 1px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto;
-      color: #CBD5E1;
-      font-size: 1.05rem;
-    }
-
-    /* 主要內容區塊 */
-    main {
-      max-width: 900px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-    }
-
-    section {
-      background: var(--white);
-      border-radius: 8px;
-      padding: 2.5rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
-      border-top: 3px solid var(--primary-navy);
-      scroll-margin-top: 80px;
-    }
-
-    h2 {
-      color: var(--primary-navy);
-      font-size: 1.5rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    h2::before {
-      content: "";
-      display: inline-block;
-      width: 6px;
-      height: 22px;
-      background-color: var(--accent-gold);
-      border-radius: 2px;
-    }
-
-    p {
-      margin-bottom: 1rem;
-    }
-
-    /* 重點引言區塊 */
-    blockquote {
-      background-color: #F4F6F9;
-      border-left: 4px solid var(--accent-gold);
-      padding: 1.25rem 1.5rem;
-      margin: 1.5rem 0;
-      font-style: italic;
-      color: var(--secondary-navy);
-      border-radius: 0 6px 6px 0;
-    }
-
-    blockquote footer {
-      margin-top: 0.5rem;
-      font-style: normal;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    /* 活動紀錄清單 */
-    .timeline {
-      list-style: none;
-      border-left: 2px solid var(--accent-gold);
-      margin-left: 0.75rem;
-      padding-left: 1.5rem;
-    }
-
-    .timeline li {
-      position: relative;
-      margin-bottom: 1.5rem;
-    }
-
-    .timeline li:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline li::before {
-      content: "";
-      position: absolute;
-      left: -1.95rem;
-      top: 0.35rem;
-      width: 12px;
-      height: 12px;
-      background-color: var(--primary-navy);
-      border: 2px solid var(--accent-gold);
-      border-radius: 50%;
-    }
-
-    .timeline-date {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      text-transform: uppercase;
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
       letter-spacing: 0.5px;
     }
 
-    .timeline-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--primary-navy);
-      margin: 0.2rem 0;
+    header p {
+      font-size: 0.95rem;
+      color: #E2E8F0;
     }
 
-    /* 意見問卷表單 */
-    .form-group {
-      margin-bottom: 1.25rem;
+    .form-card {
+      background: var(--card-bg);
+      padding: 32px 28px;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     }
 
-    label {
+    .question-group {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .question-group:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+    }
+
+    .question-title {
       display: block;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: var(--primary-navy);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--nba-blue);
+    }
+
+    .required {
+      color: var(--nba-red);
+      margin-left: 4px;
     }
 
     input[type="text"],
     select,
     textarea {
       width: 100%;
-      padding: 0.75rem;
-      border: 1px solid #CBD5E1;
-      border-radius: 6px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
       font-size: 1rem;
-      font-family: inherit;
-      transition: border-color 0.3s;
+      color: var(--text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input[type="text"]:focus,
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--accent-gold);
+      border-color: var(--nba-blue);
+      box-shadow: 0 0 0 3px rgba(29, 66, 138, 0.15);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 110px;
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .option-label:hover {
+      background-color: #F8FAFC;
+      border-color: var(--nba-blue);
+    }
+
+    .option-label input {
+      margin-right: 10px;
+      accent-color: var(--nba-blue);
+      width: 17px;
+      height: 17px;
+    }
+
+    .action-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
-      background-color: var(--primary-navy);
-      color: var(--white);
-      border: 2px solid var(--primary-navy);
-      padding: 0.85rem 1.75rem;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.3s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+      background-color: var(--nba-blue);
+      color: #FFFFFF;
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-gold);
-      border-color: var(--accent-gold);
-      color: var(--primary-navy);
+      background-color: #15326B;
     }
 
-    /* 複製結果預覽區 */
-    .preview-box {
-      margin-top: 1.5rem;
-      padding: 1rem;
-      background-color: #F8FAFC;
-      border: 1px dashed #94A3B8;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      white-space: pre-wrap;
+    .btn-secondary {
+      background-color: #E2E8F0;
+      color: var(--text-dark);
+      flex: 0 1 auto;
+      min-width: 120px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #CBD5E1;
+    }
+
+    #previewBox {
       display: none;
+      margin-top: 24px;
+      padding: 18px;
+      background-color: #F8FAFC;
+      border: 1px dashed var(--nba-blue);
+      border-radius: 8px;
     }
 
-    /* 操作成功提示框 (Toast) */
+    #previewBox h3 {
+      font-size: 0.95rem;
+      color: var(--nba-blue);
+      margin-bottom: 8px;
+    }
+
+    #previewText {
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* 提示訊息 Toast */
     #toast {
       visibility: hidden;
       min-width: 260px;
-      background-color: var(--primary-navy);
-      color: var(--white);
+      background-color: #10B981;
+      color: #FFFFFF;
       text-align: center;
-      border-radius: 6px;
-      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      padding: 14px 20px;
       position: fixed;
-      z-index: 2000;
+      z-index: 1000;
       left: 50%;
       bottom: 30px;
       transform: translateX(-50%);
-      border-bottom: 4px solid var(--accent-gold);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
       font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
       opacity: 0;
       transition: opacity 0.3s, bottom 0.3s;
     }
@@ -307,137 +227,135 @@
     #toast.show {
       visibility: visible;
       opacity: 1;
-      bottom: 45px;
+      bottom: 40px;
     }
 
-    /* 回到頂部按鈕 */
-    #backToTop {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      z-index: 1500;
-      background-color: var(--accent-gold);
-      color: var(--primary-navy);
-      border: none;
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      font-size: 1.25rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.3s, transform 0.2s;
-    }
-
-    #backToTop:hover {
-      background-color: var(--accent-gold-hover);
-      transform: translateY(-3px);
-    }
-
-    /* 頁尾 */
-    .site-footer {
+    footer {
       text-align: center;
-      padding: 2rem 1rem;
+      margin-top: 24px;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    @media (max-width: 600px) {
-      .nav-container {
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-      nav ul {
-        gap: 1rem;
-        font-size: 0.9rem;
-      }
-      section {
-        padding: 1.5rem;
-      }
     }
   </style>
 </head>
 <body>
 
-  <!-- 頂部章節導覽列 -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">PROJECT <span>REPORT</span></a>
-      <nav>
-        <ul>
-          <li><a href="#chapter1">核心摘要</a></li>
-          <li><a href="#chapter2">重點引言</a></li>
-          <li><a href="#chapter3">活動紀錄</a></li>
-          <li><a href="#chapter4">意見回饋</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <h1>🏀 NBA 球迷觀賽習慣與喜好調查</h1>
+      <p>感謝撥冗填寫！本問卷旨在了解球迷的看球習慣與最支持的球隊球星，填寫完成後請點擊下方按鈕複製結果回傳。</p>
+    </header>
 
-  <!-- 頁首橫幅 -->
-  <div class="hero">
-    <h1>2026 專案執行成果與未來展望報告</h1>
-    <p>彙整階段性關鍵數據、核心團隊洞察與活動歷程，並誠摯邀請您提供寶貴建議。</p>
+    <form id="nbaSurveyForm" class="form-card">
+      
+      <!-- 題目 1 -->
+      <div class="question-group">
+        <label class="question-title" for="nickname">1. 您的稱呼 / 暱稱 <span class="required">*</span></label>
+        <input type="text" id="nickname" placeholder="請輸入您的暱稱" required>
+      </div>
+
+      <!-- 題目 2 -->
+      <div class="question-group">
+        <label class="question-title" for="watchYears">2. 您關注 NBA 多久了？ <span class="required">*</span></label>
+        <select id="watchYears" required>
+          <option value="" disabled selected>請選擇年資區間</option>
+          <option value="1 年以下（剛入坑的新球迷）">1 年以下（剛入坑的新球迷）</option>
+          <option value="1 - 3 年">1 - 3 年</option>
+          <option value="4 - 10 年">4 - 10 年</option>
+          <option value="10 年以上（資深老球迷）">10 年以上（資深老球迷）</option>
+        </select>
+      </div>
+
+      <!-- 題目 3 -->
+      <div class="question-group">
+        <label class="question-title" for="favTeam">3. 您最支持的 NBA 球隊是哪一隊？ <span class="required">*</span></label>
+        <input type="text" id="favTeam" placeholder="例如：洛杉磯湖人、金州勇士、波士頓塞爾提克..." required>
+      </div>
+
+      <!-- 題目 4 -->
+      <div class="question-group">
+        <label class="question-title" for="favPlayer">4. 您最喜歡的現役或退役球星？</label>
+        <input type="text" id="favPlayer" placeholder="例如：LeBron James、Stephen Curry、Nikola Jokić...">
+      </div>
+
+      <!-- 題目 5 -->
+      <div class="question-group">
+        <span class="question-title">5. 您平常透過哪些管道關注 NBA？（可複選）</span>
+        <div class="options-grid">
+          <label class="option-label"><input type="checkbox" name="channel" value="電視直播（緯來、愛爾達等）"> 電視直播（緯來、愛爾達等）</label>
+          <label class="option-label"><input type="checkbox" name="channel" value="NBA League Pass"> NBA League Pass</label>
+          <label class="option-label"><input type="checkbox" name="channel" value="YouTube 精華剪輯"> YouTube 精華剪輯</label>
+          <label class="option-label"><input type="checkbox" name="channel" value="社群媒體（IG / Threads / PTT）"> 社群媒體（IG / Threads / PTT）</label>
+          <label class="option-label"><input type="checkbox" name="channel" value="運動新聞與數據網站"> 運動新聞與數據網站</label>
+        </div>
+      </div>
+
+      <!-- 題目 6 -->
+      <div class="question-group">
+        <span class="question-title">6. 您最喜歡觀看哪個階段的比賽？</span>
+        <div class="options-grid">
+          <label class="option-label"><input type="radio" name="stage" value="例行賽" checked> 例行賽</label>
+          <label class="option-label"><input type="radio" name="stage" value="NBA 盃（季中錦標賽）"> NBA 盃（季中錦標賽）</label>
+          <label class="option-label"><input type="radio" name="stage" value="全明星週末"> 全明星週末</label>
+          <label class="option-label"><input type="radio" name="stage" value="季後賽與總冠軍賽"> 季後賽與總冠軍賽</label>
+        </div>
+      </div>
+
+      <!-- 題目 7 -->
+      <div class="question-group">
+        <label class="question-title" for="prediction">7. 您看好哪支球隊奪下本季總冠軍？原因為何？</label>
+        <textarea id="prediction" rows="3" placeholder="寫下您的冠軍預測與簡短分析..."></textarea>
+      </div>
+
+      <!-- 按鈕區 -->
+      <div class="action-area">
+        <button type="button" class="btn btn-primary" onclick="copySurveyResult()">📋 整理並複製問卷內容</button>
+        <button type="reset" class="btn btn-secondary" onclick="hidePreview()">清除重填</button>
+      </div>
+
+      <!-- 結果預覽區 -->
+      <div id="previewBox">
+        <h3>已整理的問卷內容（已自動複製到剪貼簿）：</h3>
+        <div id="previewText"></div>
+      </div>
+
+    </form>
+
+    <footer>
+      NBA 球迷調查問卷 &copy; 2026 | Hosted on GitHub Pages
+    </footer>
   </div>
 
-  <!-- 主要內容區 -->
-  <main>
-    <!-- 第一章 -->
-    <section id="chapter1">
-      <h2>第一章：核心摘要與執行現況</h2>
-      <p>本報告旨在呈現本年度專案的整體推進情況。透過跨部門協作與流程優化，我們在第一階段順利達成了既定的關鍵績效指標（KPI），並為後續的規模化奠定了穩固基礎。</p>
-      <p>接下來的工作重點將聚焦於使用者體驗的深度打磨，以及根據第一線回饋進行產品功能的快速迭代。</p>
-    </section>
+  <!-- 操作成功浮動提示 -->
+  <div id="toast">✅ 操作成功！問卷內容已複製到剪貼簿</div>
 
-    <!-- 第二章 -->
-    <section id="chapter2">
-      <h2>第二章：關鍵洞察與重點引言</h2>
-      <p>在專案推進過程中，來自核心成員與外部顧問的回饋為我們指明了方向：</p>
-      <blockquote>
-        「真正的效率提升並非來自於增加工時，而是透過建立標準化且透明的溝通機制，讓每一次決策都能精準對齊核心目標。」
-        <footer>— 專案總監，2026 年度策略會議</footer>
-      </blockquote>
-      <blockquote>
-        「傾聽第一線使用者的真實痛點，往往能讓我們省去一半以上不必要的開發成本。」
-        <footer>— 產品研發負責人</footer>
-      </blockquote>
-    </section>
+  <script>
+    function copySurveyResult() {
+      const nickname = document.getElementById('nickname').value.trim();
+      const watchYears = document.getElementById('watchYears').value;
+      const favTeam = document.getElementById('favTeam').value.trim();
+      const favPlayer = document.getElementById('favPlayer').value.trim() || '未填寫';
+      const prediction = document.getElementById('prediction').value.trim() || '未填寫';
 
-    <!-- 第三章 -->
-    <section id="chapter3">
-      <h2>第三章：重要活動紀錄清單</h2>
-      <ul class="timeline">
-        <li>
-          <div class="timeline-date">2026 年 01 月 15 日</div>
-          <div class="timeline-title">專案啟動大會與目標對齊工作坊</div>
-          <p>確立年度三大核心里程碑，完成各小組資源配置與時程規劃。</p>
-        </li>
-        <li>
-          <div class="timeline-date">2026 年 03 月 22 日</div>
-          <div class="timeline-title">第一階段原型測試與焦點團體訪談</div>
-          <p>邀請 30 位種子用戶參與實測，收集超過 80 則具體操作建議並完成首輪優化。</p>
-        </li>
-        <li>
-          <div class="timeline-date">2026 年 06 月 10 日</div>
-          <div class="timeline-title">期中成果發表會</div>
-          <p>正式發布 V1.0 穩定版本，系統運行效率較舊版提升 40%。</p>
-        </li>
-      </ul>
-    </section>
+      // 必填檢查
+      if (!nickname || !watchYears || !favTeam) {
+        alert('請先填寫標示 * 號的必填欄位（稱呼、關注年資、支持球隊）！');
+        return;
+      }
 
-    <!-- 第四章：意見問卷 -->
-    <section id="chapter4">
-      <h2>第四章：意見回饋問卷</h2>
-      <p>請填寫以下欄位，完成後點擊下方按鈕，系統將自動為您整理格式並複製到剪貼簿，方便您直接貼上回傳給負責人。</p>
-      
-      <form id="feedbackForm">
-        <div class="form-group">
-          <label for="userName">您的姓名 / 部門</label>
-          <input type="text" id="userName" placeholder="例如：王小明（企劃部）" required>
-        </div>
+      // 取得複選管道
+      const channelNodes = document.querySelectorAll('input[name="channel"]:checked');
+      const channels = Array.from(channelNodes).map(cb => cb.value);
+      const channelText = channels.length > 0 ? channels.join('、') : '未選擇';
 
+      // 取得單選階段
+      const stageNode = document.querySelector('input[name="stage"]:checked');
+      const stageText = stageNode ? stageNode.value : '未選擇';
 
+      // 組合純文字報告
+      const summary = [
+        '【🏀 NBA 球迷調查問卷回覆】',
+        '------------------------------',
+        `1. 填答者稱呼：${nickname}`,
+        `2. 關注 NBA 年資：${watchYears}`,
+        `3. 最支持的球隊：${favTeam}`,
