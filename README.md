@@ -1,380 +1,314 @@
-
-
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>專案執行成果與活動紀實報告</title>
-    <style>
-        :root {
-            --primary-navy: #0f172a;      /* 深藍主色 */
-            --secondary-navy: #1e293b;    /* 次要深藍 */
-            --accent-gold: #c59b27;       /* 商務金 */
-            --accent-gold-light: #fef9e7; /* 淺金底色 */
-            --bg-light: #f8fafc;          /* 頁面背景灰白 */
-            --text-dark: #1e293b;         /* 主要文字色 */
-            --text-muted: #64748b;        /* 次要文字色 */
-            --white: #ffffff;
-            --border-color: #e2e8f0;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.7;
-        }
-
-        /* 頂部章節導覽列 */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background-color: var(--primary-navy);
-            color: var(--white);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-            border-bottom: 3px solid var(--accent-gold);
-        }
-
-        .nav-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--accent-gold);
-            letter-spacing: 1px;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--accent-gold);
-        }
-
-        /* 主視覺 Hero 區塊 */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
-            color: var(--white);
-            padding: 4.5rem 1.5rem;
-            text-align: center;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 2.25rem;
-            margin-bottom: 1rem;
-            letter-spacing: 1px;
-        }
-
-        .hero p {
-            color: #cbd5e1;
-            font-size: 1.1rem;
-        }
-
-        /* 內容容器 */
-        main {
-            max-width: 900px;
-            margin: 2.5rem auto;
-            padding: 0 1.5rem;
-        }
-
-        section {
-            background: var(--white);
-            border-radius: 8px;
-            padding: 2.5rem;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            border-top: 4px solid var(--primary-navy);
-            scroll-margin-top: 80px;
-        }
-
-        h2 {
-            color: var(--primary-navy);
-            font-size: 1.5rem;
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        h2::before {
-            content: "";
-            display: inline-block;
-            width: 6px;
-            height: 22px;
-            background-color: var(--accent-gold);
-            border-radius: 2px;
-        }
-
-        /* 重點引言區塊 */
-        blockquote {
-            background-color: var(--accent-gold-light);
-            border-left: 5px solid var(--accent-gold);
-            padding: 1.25rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 0 6px 6px 0;
-            font-size: 1.05rem;
-            color: var(--primary-navy);
-            font-weight: 500;
-        }
-
-        blockquote footer {
-            margin-top: 0.5rem;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: normal;
-        }
-
-        /* 活動紀錄時間軸清單 */
-        .timeline {
-            list-style: none;
-            position: relative;
-            padding-left: 1.75rem;
-            margin-top: 1.5rem;
-        }
-
-        .timeline::before {
-            content: "";
-            position: absolute;
-            left: 6px;
-            top: 6px;
-            bottom: 6px;
-            width: 2px;
-            background-color: var(--accent-gold);
-        }
-
-        .timeline li {
-            position: relative;
-            margin-bottom: 1.75rem;
-        }
-
-        .timeline li:last-child {
-            margin-bottom: 0;
-        }
-
-        .timeline li::before {
-            content: "";
-            position: absolute;
-            left: -1.75rem;
-            top: 6px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background-color: var(--primary-navy);
-            border: 3px solid var(--accent-gold);
-        }
-
-        .timeline-date {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .timeline-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary-navy);
-            margin: 0.25rem 0;
-        }
-
-        .timeline-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* 問卷回饋表單 */
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--primary-navy);
-        }
-
-        input[type="text"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.15);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 110px;
-        }
-
-        .btn-copy {
-            background-color: var(--primary-navy);
-            color: var(--accent-gold);
-            border: 2px solid var(--accent-gold);
-            padding: 0.85rem 1.75rem;
-            font-size: 1rem;
-            font-weight: 700;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-copy:hover {
-            background-color: var(--accent-gold);
-            color: var(--primary-navy);
-        }
-
-        /* 操作成功 Toast 提示 */
-        #toast {
-            visibility: hidden;
-            min-width: 260px;
-            background-color: var(--primary-navy);
-            color: var(--white);
-            text-align: center;
-            border-radius: 6px;
-            padding: 1rem 1.5rem;
-            position: fixed;
-            z-index: 2000;
-            left: 50%;
-            bottom: 30px;
-            transform: translateX(-50%);
-            border-left: 5px solid var(--accent-gold);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            font-weight: 500;
-            opacity: 0;
-            transition: opacity 0.3s, bottom 0.3s;
-        }
-
-        #toast.show {
-            visibility: visible;
-            opacity: 1;
-            bottom: 45px;
-        }
-
-        /* 回到頂部按鈕 */
-        #backToTop {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 45px;
-            height: 45px;
-            background-color: var(--primary-navy);
-            color: var(--accent-gold);
-            border: 2px solid var(--accent-gold);
-            border-radius: 50%;
-            font-size: 1.25rem;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s;
-            z-index: 999;
-        }
-
-        #backToTop:hover {
-            background-color: var(--accent-gold);
-            color: var(--primary-navy);
-            transform: translateY(-3px);
-        }
-
-        footer.site-footer {
-            text-align: center;
-            padding: 2rem 1rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 640px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 0.75rem;
-            }
-            nav ul {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-            .hero h1 {
-                font-size: 1.75rem;
-            }
-            section {
-                padding: 1.75rem 1.25rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客戶滿意度調查問卷</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    .intro {
+      background-color: #eef5f9;
+      padding: 15px 20px;
+      border-left: 4px solid #3498db;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      font-size: 0.95em;
+    }
+    h2 {
+      font-size: 1.2em;
+      color: #2980b9;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 8px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .options input[type="radio"],
+    .options input[type="checkbox"] {
+      margin-right: 8px;
+      transform: scale(1.1);
+    }
+    /* 量表表格樣式 */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      min-width: 500px;
+    }
+    th, td {
+      border: 1px solid #e0e0e0;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f8f9fa;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+    td:first-child {
+      text-align: left;
+      width: 45%;
+    }
+    /* NPS 0-10 橫向評分 */
+    .nps-scale {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .nps-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f8f9fa;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      flex: 1;
+      min-width: 35px;
+    }
+    .nps-item:hover {
+      background: #e1f0fa;
+    }
+    .nps-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 5px;
+    }
+    /* 文字輸入框 */
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95em;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    input[type="text"] {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-left: 5px;
+    }
+    /* 送出按鈕 */
+    .submit-btn {
+      display: block;
+      width: 100%;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: background-color 0.2s;
+    }
+    .submit-btn:hover {
+      background-color: #2980b9;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- 頂部章節導覽列 -->
-    <header>
-        <div class="nav-container">
-            <div class="brand">REPORT 2026</div>
-            <nav>
-                <ul>
-                    <li><a href="#summary">執行摘要</a></li>
-                    <li><a href="#quotes">重點引言</a></li>
-                    <li><a href="#timeline">活動紀錄</a></li>
-                    <li><a href="#feedback">意見回饋</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<div class="container">
+  <h1>客戶滿意度調查問卷</h1>
+  <div class="intro">
+    您好！感謝您撥冗填寫這份問卷。您的寶貴意見是我們持續進步的最大動力，本問卷採匿名方式進行，約需 2 分鐘即可完成。
+  </div>
 
-    <!-- 報告主標題 -->
-    <div class="hero">
-        <div class="hero-content">
-            <h1>年度專案執行成果與活動紀實</h1>
+  <form id="surveyForm" onsubmit="handleSubmit(event)">
+    
+    <!-- 一、整體滿意度 -->
+    <h2>一、整體滿意度</h2>
+    <div class="question">
+      <span class="question-title">1. 請問您對本次整體的體驗感到滿意嗎？ *</span>
+      <div class="options">
+        <label><input type="radio" name="overall" value="5" required> 非常滿意</label>
+        <label><input type="radio" name="overall" value="4"> 滿意</label>
+        <label><input type="radio" name="overall" value="3"> 普通</label>
+        <label><input type="radio" name="overall" value="2"> 不滿意</label>
+        <label><input type="radio" name="overall" value="1"> 非常不滿意</label>
+      </div>
+    </div>
+
+    <!-- 二、各項指標評估 -->
+    <h2>二、各項指標評估</h2>
+    <div class="question">
+      <span class="question-title">請針對以下項目，勾選最符合您感受的程度（1 為非常不滿意，5 為非常滿意）： *</span>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>評估項目</th>
+              <th>1<br>(非常不滿意)</th>
+              <th>2</th>
+              <th>3<br>(普通)</th>
+              <th>4</th>
+              <th>5<br>(非常滿意)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>產品／服務品質</strong>：符合我的期待與需求</td>
+              <td><input type="radio" name="quality" value="1" required></td>
+              <td><input type="radio" name="quality" value="2"></td>
+              <td><input type="radio" name="quality" value="3"></td>
+              <td><input type="radio" name="quality" value="4"></td>
+              <td><input type="radio" name="quality" value="5"></td>
+            </tr>
+            <tr>
+              <td><strong>價格合理性</strong>：整體性價比（CP值）合理</td>
+              <td><input type="radio" name="price" value="1" required></td>
+              <td><input type="radio" name="price" value="2"></td>
+              <td><input type="radio" name="price" value="3"></td>
+              <td><input type="radio" name="price" value="4"></td>
+              <td><input type="radio" name="price" value="5"></td>
+            </tr>
+            <tr>
+              <td><strong>服務人員態度</strong>：親切、專業且能有效解決問題</td>
+              <td><input type="radio" name="staff" value="1" required></td>
+              <td><input type="radio" name="staff" value="2"></td>
+              <td><input type="radio" name="staff" value="3"></td>
+              <td><input type="radio" name="staff" value="4"></td>
+              <td><input type="radio" name="staff" value="5"></td>
+            </tr>
+            <tr>
+              <td><strong>流程與效率</strong>：購買、預約或處理過程順暢無阻</td>
+              <td><input type="radio" name="process" value="1" required></td>
+              <td><input type="radio" name="process" value="2"></td>
+              <td><input type="radio" name="process" value="3"></td>
+              <td><input type="radio" name="process" value="4"></td>
+              <td><input type="radio" name="process" value="5"></td>
+            </tr>
+            <tr>
+              <td><strong>環境／介面體驗</strong>：實體環境舒適（或網站/App 操作直覺）</td>
+              <td><input type="radio" name="environment" value="1" required></td>
+              <td><input type="radio" name="environment" value="2"></td>
+              <td><input type="radio" name="environment" value="3"></td>
+              <td><input type="radio" name="environment" value="4"></td>
+              <td><input type="radio" name="environment" value="5"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 三、推薦意願與未來動向 -->
+    <h2>三、推薦意願與未來動向</h2>
+    <div class="question">
+      <span class="question-title">2. 您有多大的意願將我們推薦給親朋好友？ *</span>
+      <div class="nps-scale">
+        <label class="nps-item"><span>0</span><input type="radio" name="nps" value="0" required></label>
+        <label class="nps-item"><span>1</span><input type="radio" name="nps" value="1"></label>
+        <label class="nps-item"><span>2</span><input type="radio" name="nps" value="2"></label>
+        <label class="nps-item"><span>3</span><input type="radio" name="nps" value="3"></label>
+        <label class="nps-item"><span>4</span><input type="radio" name="nps" value="4"></label>
+        <label class="nps-item"><span>5</span><input type="radio" name="nps" value="5"></label>
+        <label class="nps-item"><span>6</span><input type="radio" name="nps" value="6"></label>
+        <label class="nps-item"><span>7</span><input type="radio" name="nps" value="7"></label>
+        <label class="nps-item"><span>8</span><input type="radio" name="nps" value="8"></label>
+        <label class="nps-item"><span>9</span><input type="radio" name="nps" value="9"></label>
+        <label class="nps-item"><span>10</span><input type="radio" name="nps" value="10"></label>
+      </div>
+      <div class="nps-labels">
+        <span>0 = 完全不願意</span>
+        <span>10 = 非常願意</span>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">3. 未來若有機會，您是否會再次選擇我們的產品或服務？ *</span>
+      <div class="options">
+        <label><input type="radio" name="repurchase" value="definitely" required> 一定會</label>
+        <label><input type="radio" name="repurchase" value="probably"> 可能會</label>
+        <label><input type="radio" name="repurchase" value="not_sure"> 不一定</label>
+        <label><input type="radio" name="repurchase" value="no"> 不會</label>
+      </div>
+    </div>
+
+    <!-- 四、開放式建議 -->
+    <h2>四、開放式建議（選填）</h2>
+    <div class="question">
+      <label class="question-title" for="positive_feedback">4. 本次體驗中，哪個部分讓您印象最深刻或最滿意？</label>
+      <textarea id="positive_feedback" name="positive_feedback" rows="3" placeholder="請在此輸入您的想法..."></textarea>
+    </div>
+
+    <div class="question">
+      <label class="question-title" for="improvement_feedback">5. 您認為我們有哪些地方可以做得更好？歡迎留下任何建議：</label>
+      <textarea id="improvement_feedback" name="improvement_feedback" rows="3" placeholder="請在此輸入您的建議..."></textarea>
+    </div>
+
+    <!-- 五、基本資料 -->
+    <h2>五、基本資料</h2>
+    <div class="question">
+      <span class="question-title">6. 請問您是如何得知我們的？（可複選）</span>
+      <div class="options">
+        <label><input type="checkbox" name="source" value="friend"> 親友推薦</label>
+        <label><input type="checkbox" name="source" value="social"> 社群媒體（Facebook / Instagram / Threads 等）</label>
+        <label><input type="checkbox" name="source" value="search"> 網路搜尋（Google）</label>
+        <label><input type="checkbox" name="source" value="walk_in"> 實體店面路過</label>
+        <label>
+          <input type="checkbox" name="source" value="other"> 其他：
+          <input type="text" name="source_other_text" placeholder="請說明">
+        </label>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">提交問卷</button>
+  </form>
+</div>
+
+<script>
+  function handleSubmit(event) {
+    event.preventDefault(); // 防止頁面重新整理
+    alert('感謝您的填寫！問卷已成功送出。');
+    // 若要串接後端 API 或 Google Apps Script，可在此處加入 fetch() 程式碼
+  }
+</script>
+
+</body>
+</html>
+
